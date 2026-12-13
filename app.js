@@ -252,6 +252,13 @@ async function upsertRows(table, rows, onConflict, labelFn) {
   return { saved, skipped };
 }
 
+$("pwEye").onclick = () => {
+  const p = $("pw"),
+    show = p.type === "password";
+  p.type = show ? "text" : "password";
+  $("pwEye").textContent = show ? "Hide" : "Show";
+  p.focus();
+};
 $("reg").onclick = async () => {
   if (!sb) return;
   const em = $("em").value.trim(),
@@ -260,16 +267,26 @@ $("reg").onclick = async () => {
     say("amsg", "Enter your email and a password of at least 8 characters.");
     return;
   }
+  $("reg").disabled = true;
+  say("amsg", "Creating your account...", true);
   const { data, error } = await sb.auth.signUp({ email: em, password: pw });
+  $("reg").disabled = false;
   if (error) {
-    say("amsg", error.message);
-    return;
-  }
-  if (data.session) init();
-  else
     say(
       "amsg",
-      "Account created. Check your email to confirm it, then sign in.",
+      /already.*registered/i.test(error.message)
+        ? "That email already has an account. Use Sign in instead, or Forgot password if you don't remember your password."
+        : error.message,
+    );
+    return;
+  }
+  if (data.session) {
+    say("amsg", "Account created successfully. You are now signed in.", true);
+    setTimeout(init, 700);
+  } else
+    say(
+      "amsg",
+      "Account created successfully. Check your email to confirm it, then sign in here. Afterwards an admin will assign your role (teacher, principal or parent).",
       true,
     );
 };

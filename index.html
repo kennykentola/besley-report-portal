@@ -24,7 +24,10 @@
         <label for="em">Email</label>
         <input id="em" type="email" autocomplete="username" />
         <label for="pw">Password</label>
-        <input id="pw" type="password" autocomplete="current-password" />
+        <div class="pwrow">
+          <input id="pw" type="password" autocomplete="current-password" />
+          <button type="button" class="g" id="pwEye" aria-label="Show or hide password">Show</button>
+        </div>
         <div class="bar">
           <button id="go">Sign in</button
           ><button class="g" id="reg">Create account</button
@@ -81,7 +84,66 @@
       </section>
 
       <section class="panel noprint" id="staff" hidden>
-        <div class="tabs">
+        <div class="subpanel" id="mysig">
+          <h4 style="margin: 0">Your name and signature</h4>
+          <p style="font-size: 0.85rem; color: var(--mut); margin: 4px 0">
+            Draw or upload your signature once and reuse it on every report.
+            Your name is printed under your signature.
+          </p>
+          <div class="row">
+            <div>
+              <label for="myName">Your full name (as it appears on reports)</label
+              ><input id="myName" />
+            </div>
+            <div style="align-self: end">
+              <button class="g" id="myNameSave">Save name</button>
+            </div>
+          </div>
+          <div class="sigprev">
+            <img
+              id="mySigPrev"
+              class="sigimgbig"
+              alt="Your saved signature"
+              hidden
+            /><span
+              id="mySigNone"
+              style="font-size: 0.85rem; color: var(--mut)"
+              >No saved signature yet.</span
+            >
+          </div>
+          <div class="bar">
+            <button class="g" id="mySigDraw">Draw signature</button
+            ><button class="g" id="mySigUpload">Upload signature image</button
+            ><button class="g" id="mySigClear" hidden>
+              Remove saved signature</button
+            ><input type="file" id="mySigFile" accept="image/*" hidden />
+          </div>
+          <div id="padBox" hidden>
+            <p id="padTitle" style="margin: 8px 0 4px">
+              <b>Draw your signature:</b>
+            </p>
+            <canvas id="sigPad" width="640" height="180"></canvas>
+            <div class="row">
+              <div>
+                <label for="sigType">Or type your name as a signature</label
+                ><input id="sigType" placeholder="e.g. Mrs A. Bello" />
+              </div>
+              <div style="align-self: end">
+                <button class="g" id="sigTyped">Use typed signature</button>
+              </div>
+            </div>
+            <label for="sigFile"
+              >Or upload a photo/scan of your signature</label
+            ><input type="file" id="sigFile" accept="image/*" />
+            <div class="bar">
+              <button id="sigUse">Use this signature</button
+              ><button class="g" id="sigPadClear">Clear pad</button
+              ><button class="g" id="sigCancel">Cancel</button>
+            </div>
+            <div class="msg" id="padmsg"></div>
+          </div>
+        </div>
+        <div class="tabs" style="margin-top: 12px">
           <button id="t1">Enter scores</button
           ><button class="g" id="t3">Upload scores (Excel)</button
           ><button class="g" id="t2" hidden>Students and parents</button>
@@ -97,6 +159,23 @@
               ><select id="skid"></select>
             </div>
           </div>
+          <div class="subpanel">
+            <h4 style="margin: 0">Student details</h4>
+            <div class="row">
+              <div>
+                <label for="sAdm">Admission number</label><input id="sAdm" />
+              </div>
+              <div>
+                <label for="sCls">Class</label><input id="sCls" />
+              </div>
+            </div>
+            <label for="sName">Full name</label><input id="sName" />
+            <div class="ownnote" id="sOwn"></div>
+            <div class="bar">
+              <button class="g" id="sStudSave">Save student details</button>
+            </div>
+          </div>
+          <div class="ownnote" id="ownNote"></div>
           <div class="row">
             <div>
               <label for="sterm">Term</label
@@ -133,10 +212,68 @@
           ><textarea id="srem" rows="2"></textarea>
           <label for="sprin">Principal's comment</label
           ><textarea id="sprin" rows="2"></textarea>
+          <div class="bar">
+            <button class="g" id="pComSave" hidden>
+              Save principal's comment
+            </button>
+          </div>
           <label
             ><input type="checkbox" id="spub" style="width: auto" /> Published
             (parents can see it)</label
           >
+          <h3 style="margin-top: 16px">Signatures on this report</h3>
+          <p style="font-size: 0.85rem; color: var(--mut); margin: 4px 0">
+            The class teacher signs the teacher line and the principal signs
+            the principal line. Signed signatures are printed on the report
+            parents download.
+          </p>
+          <div class="row">
+            <div class="sigbox">
+              <h4 style="margin: 0">Class teacher</h4>
+              <div class="sigprev">
+                <img
+                  id="tSigImg"
+                  class="sigimgbig"
+                  alt="Teacher signature"
+                  hidden
+                /><span
+                  id="tSigNone"
+                  style="font-size: 0.85rem; color: var(--mut)"
+                  >Not signed yet — this line is left blank for signing on
+                  paper.</span
+                >
+              </div>
+              <div class="ownnote" id="tSigWho"></div>
+              <div class="bar">
+                <button class="g" id="tDraw">Sign as teacher</button
+                ><button class="g" id="tSaved">Use my saved signature</button
+                ><button class="g" id="tClear" hidden>Clear signature</button>
+              </div>
+            </div>
+            <div class="sigbox">
+              <h4 style="margin: 0">Principal</h4>
+              <div class="sigprev">
+                <img
+                  id="pSigImg"
+                  class="sigimgbig"
+                  alt="Principal signature"
+                  hidden
+                /><span
+                  id="pSigNone"
+                  style="font-size: 0.85rem; color: var(--mut)"
+                  >Not signed yet — this line is left blank for signing on
+                  paper.</span
+                >
+              </div>
+              <div class="ownnote" id="pSigWho"></div>
+              <div class="bar">
+                <button class="g" id="pDraw">Sign as principal</button
+                ><button class="g" id="pSaved">
+                  Use my saved signature</button
+                ><button class="g" id="pClear" hidden>Clear signature</button>
+              </div>
+            </div>
+          </div>
           <div class="bar">
             <button id="ssave">Save</button
             ><button class="g" id="scomp">
@@ -157,6 +294,14 @@
           </div>
           <label for="anm">Full name</label><input id="anm" />
           <div class="bar"><button id="aadd">Add student</button></div>
+          <h3 style="margin-top: 18px">All students — edit student details</h3>
+          <p style="font-size: 0.85rem; color: var(--mut)">
+            Click Edit to change a student's admission number, name or class.
+            A student can be edited by the teacher who added/uploaded them, or
+            by an admin.
+          </p>
+          <label for="astudFind">Find student</label><input id="astudFind" />
+          <div id="studTable" style="margin-top: 8px"></div>
           <h3 style="margin-top: 18px">Link parent to child</h3>
           <p style="font-size: 0.85rem; color: var(--mut)">
             Normally parents link themselves with an access code. Use this only
@@ -204,23 +349,35 @@
             </div>
           </div>
           <div id="codes"></div>
-          <h3 style="margin-top: 18px">Staff roles</h3>
+          <h3 style="margin-top: 18px">Users — manage accounts and roles</h3>
           <p style="font-size: 0.85rem; color: var(--mut)">
-            The person creates an account first, then you set their role here.
+            Everyone who has created an account is listed here, including
+            people with no role yet — give them a role with the dropdown. A
+            parent's linked children are shown too. Removing a profile takes
+            away their role (they keep their login but cannot use the portal
+            until a role is given again); you cannot change your own account.
           </p>
           <div class="row">
             <div>
-              <label for="rem">Email</label><input id="rem" type="email" />
+              <label for="uFind">Find user (email or name)</label
+              ><input id="uFind" />
             </div>
             <div>
-              <label for="rrole">Role</label
-              ><select id="rrole">
-                <option>teacher</option>
+              <label for="uRoleFilter">Show</label
+              ><select id="uRoleFilter">
+                <option value="">All users</option>
                 <option>admin</option>
+                <option>teacher</option>
+                <option>principal</option>
+                <option>parent</option>
+                <option value="none">No role yet</option>
               </select>
             </div>
           </div>
-          <div class="bar"><button id="rgo">Set role</button></div>
+          <div class="bar">
+            <button class="g" id="uRefresh">Refresh user list</button>
+          </div>
+          <div id="userTable" style="margin-top: 8px"></div>
         </div>
         <div id="xl" hidden>
           <h3 style="margin-top: 12px">Option 1: one subject per file</h3>

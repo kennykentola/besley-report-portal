@@ -213,6 +213,16 @@ th.l {
   border-radius: 6px;
   padding: 10px 12px;
 }
+.pwrow {
+  display: flex;
+  gap: 8px;
+}
+.pwrow input {
+  flex: 1;
+}
+.pwrow button {
+  flex: 0 0 auto;
+}
 .sigprev {
   min-height: 64px;
   display: flex;
