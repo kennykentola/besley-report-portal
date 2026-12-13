@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>School Report Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h3 id="title">School Report Portal</h3>
+      <div>
+        <span id="who"></span>
+        <button id="out" hidden>Sign out</button>
+      </div>
+    </header>
+    <main>
+      <section
+        class="panel noprint"
+        id="auth"
+        style="max-width: 380px; margin: 24px auto"
+      >
+        <h3>Sign in</h3>
+        <label for="em">Email</label>
+        <input id="em" type="email" autocomplete="username" />
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="current-password" />
+        <div class="bar">
+          <button id="go">Sign in</button
+          ><button class="g" id="reg">Create account</button
+          ><button class="g" id="forgot">Forgot password</button>
+        </div>
+        <div class="msg" id="amsg"></div>
+        <p style="font-size: 0.85rem; color: var(--mut)">
+          Parents: create an account, then link your child with the admission
+          number and access code the school gave you.
+        </p>
+      </section>
+
+      <section class="panel noprint" id="parent" hidden>
+        <h3>Your child's report</h3>
+        <div class="row">
+          <div>
+            <label for="pkid">Child</label
+            ><select id="pkid"></select>
+          </div>
+          <div>
+            <label for="pterm">Term</label>
+            <select id="pterm">
+              <option>First Term</option>
+              <option>Second Term</option>
+              <option>Third Term</option>
+            </select>
+          </div>
+        </div>
+        <label for="psess">Session</label>
+        <input id="psess" value="2026/2027" />
+        <div class="bar">
+          <button id="pload">View report</button>
+          <button class="g" id="pprint">Download PDF</button>
+        </div>
+        <div class="msg" id="pmsg"></div>
+      </section>
+
+      <section class="panel noprint" id="claim" hidden>
+        <h3>Link your child</h3>
+        <div class="row">
+          <div>
+            <label for="cadm">Admission number</label>
+            <input id="cadm" />
+          </div>
+          <div>
+            <label for="ccode">Access code</label>
+            <input id="ccode" />
+          </div>
+        </div>
+        <div class="bar">
+          <button id="cgo">Link child</button>
+        </div>
+        <div class="msg" id="cmsg"></div>
+      </section>
+
+      <section class="panel noprint" id="staff" hidden>
+        <div class="tabs">
+          <button id="t1">Enter scores</button
+          ><button class="g" id="t3">Upload scores (Excel)</button
+          ><button class="g" id="t2" hidden>Students and parents</button>
+        </div>
+        <div id="enter">
+          <div class="row">
+            <div>
+              <label for="sfind">Find student (name or admission no.)</label
+              ><input id="sfind" />
+            </div>
+            <div>
+              <label for="skid">Student</label
+              ><select id="skid"></select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="sterm">Term</label
+              ><select id="sterm">
+                <option>First Term</option>
+                <option>Second Term</option>
+                <option>Third Term</option>
+              </select>
+            </div>
+            <div>
+              <label for="ssess">Session</label
+              ><input id="ssess" value="2026/2027" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="sop">Times school opened</label
+              ><input id="sop" type="number" min="0" />
+            </div>
+            <div>
+              <label for="spr">Times present</label
+              ><input id="spr" type="number" min="0" />
+            </div>
+          </div>
+          <label
+            >Subjects: name, 1st CA (max 20), 2nd CA (max 10), Exam (max
+            70)</label
+          >
+          <div id="subs"></div>
+          <div class="bar">
+            <button class="g" id="addsub">Add subject</button>
+          </div>
+          <label for="srem">Teacher's remark</label
+          ><textarea id="srem" rows="2"></textarea>
+          <label for="sprin">Principal's comment</label
+          ><textarea id="sprin" rows="2"></textarea>
+          <label
+            ><input type="checkbox" id="spub" style="width: auto" /> Published
+            (parents can see it)</label
+          >
+          <div class="bar">
+            <button id="ssave">Save</button
+            ><button class="g" id="scomp">
+              Work out positions for this class</button
+            ><button class="g" id="sprint">Print preview</button>
+          </div>
+        </div>
+        <div id="admin" hidden>
+          <h3 style="margin-top: 12px">Add student</h3>
+          <div class="row">
+            <div>
+              <label for="aadm">Admission number</label><input id="aadm" />
+            </div>
+            <div>
+              <label for="acls">Class</label
+              ><input id="acls" placeholder="JSS 1" />
+            </div>
+          </div>
+          <label for="anm">Full name</label><input id="anm" />
+          <div class="bar"><button id="aadd">Add student</button></div>
+          <h3 style="margin-top: 18px">Link parent to child</h3>
+          <p style="font-size: 0.85rem; color: var(--mut)">
+            Normally parents link themselves with an access code. Use this only
+            to link one by hand.
+          </p>
+          <div class="row">
+            <div>
+              <label for="lem">Parent email</label
+              ><input id="lem" type="email" />
+            </div>
+            <div>
+              <label for="ladm">Child's admission number</label
+              ><input id="ladm" />
+            </div>
+          </div>
+          <div class="bar"><button id="llink">Link</button></div>
+          <h3 style="margin-top: 12px">Upload students (Excel)</h3>
+          <p style="font-size: 0.85rem; color: var(--mut)">
+            Columns: Admission No, Name, Class. Works with .xlsx, .xls or .csv.
+            Re-uploading updates existing students.
+          </p>
+          <input type="file" id="sfile" accept=".xlsx,.xls,.csv" />
+          <div class="bar">
+            <button id="sup">Upload students</button
+            ><button class="g" id="stpl">Download template</button>
+          </div>
+          <h3 style="margin-top: 18px">Or paste a list</h3>
+          <p style="font-size: 0.85rem; color: var(--mut)">
+            One per line: admission number, name, class
+          </p>
+          <textarea
+            id="bulk"
+            rows="5"
+            placeholder="2026/001, Ade Bola, JSS 1"
+          ></textarea>
+          <div class="bar"><button id="bgo">Add all</button></div>
+          <h3 style="margin-top: 18px">Parent access codes</h3>
+          <div class="row">
+            <div>
+              <label for="kcls">Class</label
+              ><input id="kcls" placeholder="JSS 1" />
+            </div>
+            <div style="align-self: end">
+              <button id="kgo">Show codes</button>
+            </div>
+          </div>
+          <div id="codes"></div>
+          <h3 style="margin-top: 18px">Staff roles</h3>
+          <p style="font-size: 0.85rem; color: var(--mut)">
+            The person creates an account first, then you set their role here.
+          </p>
+          <div class="row">
+            <div>
+              <label for="rem">Email</label><input id="rem" type="email" />
+            </div>
+            <div>
+              <label for="rrole">Role</label
+              ><select id="rrole">
+                <option>teacher</option>
+                <option>admin</option>
+              </select>
+            </div>
+          </div>
+          <div class="bar"><button id="rgo">Set role</button></div>
+        </div>
+        <div id="xl" hidden>
+          <h3 style="margin-top: 12px">Option 1: one subject per file</h3>
+          <p style="font-size: 0.85rem; color: var(--mut)">
+            One file per subject. 1) Pick class, term, session and subject. 2)
+            Download the template (it already has the students' names). 3) Fill
+            in 1st CA, 2nd CA and Exam. 4) Upload it here.
+          </p>
+          <div class="row">
+            <div>
+              <label for="xcls">Class</label
+              ><select id="xcls"></select>
+            </div>
+            <div>
+              <label for="xterm">Term</label
+              ><select id="xterm">
+                <option>First Term</option>
+                <option>Second Term</option>
+                <option>Third Term</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label for="xsess">Session</label
+              ><input id="xsess" value="2026/2027" />
+            </div>
+            <div>
+              <label for="xsub">Subject</label
+              ><input
+                id="xsub"
+                list="xsubs"
+                placeholder="Mathematics"
+              /><datalist id="xsubs">
+                <option>English Language</option>
+                <option>Mathematics</option>
+                <option>Basic Science</option>
+                <option>Social Studies</option>
+                <option>Civic Education</option>
+                <option>Computer Studies</option>
+              </datalist>
+            </div>
+          </div>
+          <div class="bar">
+            <button class="g" id="xtpl">
+              Download template for this class
+            </button>
+          </div>
+          <label for="xfile"
+            >Filled Excel file (Admission No, 1st CA, 2nd CA, Exam)</label
+          ><input type="file" id="xfile" accept=".xlsx,.xls,.csv" />
+          <div class="bar"><button id="xup">Upload scores</button></div>
+          <h3 style="margin-top: 20px">Option 2: all subjects in one file</h3>
+          <p style="font-size: 0.85rem; color: var(--mut)">
+            Uses the class, term and session chosen above. Columns: Admission
+            No, then three columns per subject named like "Mathematics 1st CA",
+            "Mathematics 2nd CA" and "Mathematics Exam". A file with the columns
+            Admission No, Subject, 1st CA, 2nd CA, Exam (one row per subject)
+            also works. Subjects not in the file are left unchanged.
+          </p>
+          <div class="bar">
+            <button class="g" id="xtpl2">Download all-subjects template</button>
+          </div>
+          <label for="xfile2">Combined Excel file</label
+          ><input type="file" id="xfile2" accept=".xlsx,.xls,.csv" />
+          <div class="bar"><button id="xup2">Upload all subjects</button></div>
+          <p style="font-size: 0.85rem; color: var(--mut); margin-top: 14px">
+            When every subject is uploaded for the class:
+          </p>
+          <div class="bar">
+            <button class="g" id="xcomp">
+              Work out positions and class average</button
+            ><button class="g" id="xpub">
+              Publish this class's reports to parents
+            </button>
+          </div>
+          <div class="msg" id="xmsg"></div>
+        </div>
+        <div class="msg" id="smsg"></div>
+      </section>
+
+      <section class="panel" id="shp" hidden>
+        <div class="sheet" id="sheet"></div>
+      </section>
+    </main>
+    <script src="config.js"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
