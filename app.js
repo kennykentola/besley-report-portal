@@ -1350,7 +1350,7 @@ $("bgo").onclick = async () => {
     init();
   }
 };
-$("kgo").onclick = async () => {
+async function showCodes() {
   const ids = ALL.filter((s) => s.class === $("kcls").value.trim());
   if (!ids.length) {
     say("smsg", "No students in that class.");
@@ -1364,19 +1364,72 @@ $("kgo").onclick = async () => {
       ids.map((s) => s.id),
     );
   if (error) {
-    say("smsg", error.message);
+    say(
+      "smsg",
+      error.message +
+        " (Have you run database/2_schema_update.sql and 6_access_code_generation.sql in Supabase?)",
+    );
     return;
   }
   const m = Object.fromEntries((data || []).map((x) => [x.student_id, x.code]));
   $("codes").innerHTML =
-    '<div class="sc"><table><thead><tr><th class="l">Name</th><th>Admission No</th><th>Access code</th></tr></thead><tbody>' +
+    '<div class="sc"><table><thead><tr><th class="l">Name</th><th>Admission No</th><th>Access code</th><th></th></tr></thead><tbody>' +
     ids
       .map(
         (s) =>
-          `<tr><td class="l">${esc(s.name)}</td><td>${esc(s.admission_no)}</td><td><b>${esc(m[s.id] || "-")}</b></td></tr>`,
+          `<tr><td class="l">${esc(s.name)}</td><td>${esc(s.admission_no)}</td><td><b>${esc(m[s.id] || "-")}</b></td><td><button class="g" data-regen="${s.id}" data-label="${esc(s.name)} (${esc(s.admission_no)})">Regenerate</button></td></tr>`,
       )
       .join("") +
     '</tbody></table></div><div class="bar"><button class="g" onclick="document.body.className=\'pc\';window.print();document.body.className=\'\'">Print</button></div>';
+  $("codes").querySelectorAll("[data-regen]").forEach((b) =>
+    b.addEventListener("click", async () => {
+      if (
+        !confirm(
+          "Generate a NEW access code for " +
+            b.dataset.label +
+            "? The old code will stop working straight away. Only do this if the code was lost.",
+        )
+      )
+        return;
+      const { data: code, error: e2 } = await sb.rpc(
+        "admin_regenerate_code",
+        { p_student: b.dataset.regen },
+      );
+      if (e2) say("smsg", e2.message);
+      else {
+        say(
+          "smsg",
+          "New access code for " + b.dataset.label + ": " + code,
+          true,
+        );
+        showCodes();
+      }
+    }),
+  );
+}
+$("kgo").onclick = showCodes;
+$("kgen").onclick = async () => {
+  const c = $("kcls").value.trim();
+  if (!c) {
+    say("smsg", "Type the class first (for example JSS 1).");
+    return;
+  }
+  const { data, error } = await sb.rpc("admin_generate_codes", {
+    p_class: c,
+  });
+  if (error) say("smsg", error.message);
+  else {
+    say(
+      "smsg",
+      data
+        ? data + " new access code(s) generated for " + c + "."
+        : "Every student in " +
+            c +
+            " already has an access code — nothing to generate.",
+      true,
+    );
+    showCodes();
+  }
 };
 let USERS = [];
 async function renderUsers() {

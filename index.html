@@ -339,13 +339,22 @@
           ></textarea>
           <div class="bar"><button id="bgo">Add all</button></div>
           <h3 style="margin-top: 18px">Parent access codes</h3>
+          <p style="font-size: 0.85rem; color: var(--mut)">
+            A code is created automatically when a student is added. If a
+            student has no code yet, use “Generate missing codes” for their
+            class. Give each parent only their own child's admission number
+            and access code (print this list and cut it up, or copy the codes
+            to parents privately). Use “Regenerate” if a code is lost — the
+            old code stops working immediately.
+          </p>
           <div class="row">
             <div>
               <label for="kcls">Class</label
               ><input id="kcls" placeholder="JSS 1" />
             </div>
             <div style="align-self: end">
-              <button id="kgo">Show codes</button>
+              <button id="kgo">Show codes</button
+              ><button class="g" id="kgen">Generate missing codes</button>
             </div>
           </div>
           <div id="codes"></div>

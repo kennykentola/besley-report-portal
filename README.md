@@ -6,7 +6,12 @@ Scoring: 1st CA (20) + 2nd CA (10) + Exam (70) = 100.
 ## Files
 - `index.html`, `style.css`, `app.js` - the website
 - `config.js` - Supabase URL, public key, school name and address
-- `database/` - SQL for Supabase (run in the order of the file numbers: 1, 2, 3, 4, then 5)
+- `database/` - SQL for Supabase (run in the order of the file numbers: 1, 2, 3, 4, 5, then 6)
+
+## Parent access codes
+- A code is created automatically for each student when the student is added/uploaded. Admins view/print them under Students and parents → Parent access codes (pick the class → Show codes → Print). Give each parent only their own child's admission number and code.
+- If any student in a class has no code, **Generate missing codes** creates them. **Regenerate** on a row replaces a lost code (the old code stops working immediately).
+- Parents create an account, then use **Link your child** with the admission number + access code.
 
 ## Managing users (admin)
 - Admins see everyone under **Students and parents → Users**: every account (email, name, role, joined/last sign-in dates), including accounts with no role yet. Search and filter by role (admin / teacher / principal / parent / no role yet).
